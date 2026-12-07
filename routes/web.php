@@ -9,5 +9,5 @@ Route::get('/', function () {
 
 
 // Colocar essa rota dentro do grupo do middleware quando ele for criado
-Route::resource('admin.prizes', AdminPrizeController::class)->except('edit');
+Route::resource('admin.prizes', AdminPrizeController::class)->except('show');
 
