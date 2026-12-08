@@ -85,7 +85,7 @@ class AdminSettingController extends Controller
             ->with('success', 'Configuração atualizada com sucesso');
     }
 
-    // Inicia a rodada
+    // Inicia a rodada.
     public function start(Prize $prize)
     {
         try {
@@ -97,7 +97,7 @@ class AdminSettingController extends Controller
         }
     }
 
-    // Finaliza a rodada
+    // Finaliza a rodada.
     public function finish(Request $request, Prize $prize)
     {
         $validated = $request->validate([
