@@ -2,7 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuctionController;
-use App\Http\Controllers\Admin\AdminPrizeController;
+use App\Http\Controllers\AdminPrizeController;
 
 
 Route::get('/', function () {
