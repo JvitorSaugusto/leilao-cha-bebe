@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Http\Requests\StorePrizeRequest;
-use App\Http\Controllers\updatePrizeRequest;
+use App\Http\Controllers\UpdatePrizeRequest;
 use Illuminate\Support\Facades\Storage;
 use App\Models\Prize;
 use App\Models\User;
@@ -45,7 +45,7 @@ class AdminPrizeController extends Controller
 
         Prize::create($data);
 
-        return redirect()->route('admib.prizes.index')->with('sucess', 'Prêmio cadastrado com sucesso!');
+        return redirect()->route('admin.prizes.index')->with('sucess', 'Prêmio cadastrado com sucesso!');
     }
 
     /**
