@@ -186,3 +186,49 @@ h1,h2,h3,p{margin:0}
 .inline-input{width:100%;padding:8px 12px;border-radius:999px;border:2px solid var(--sage-soft);font:inherit;font-size:.88rem;color:var(--green-dark);outline:none}
 .inline-input:focus{border-color:var(--green)}
 .inline-input--sm{max-width:110px}
+
+/* ---------- correção de posicionamento do varal/arco e dos balões ---------- */
+.clothesline{
+  position:relative;
+  z-index:5;
+  height:auto;
+  padding:4px 16px 0;
+  margin:0 auto 18px;
+  pointer-events:none;
+  overflow:visible;
+}
+.clothesline svg{
+  width:100%;
+  max-width:1200px;
+  height:auto;
+  display:block;
+  margin:0 auto;
+  overflow:visible;
+}
+.auth--login{
+  padding-top:10px;
+}
+.balloon--login{
+  display:block;
+  width:64px;
+  height:auto;
+  margin:0 auto 8px;
+}
+.hero{
+  overflow:hidden;
+}
+.balloon--hero{
+  position:absolute;
+  right:28px;
+  top:20px;
+  width:64px;
+  height:auto;
+}
+@media (max-width:980px){
+  .balloon--hero{
+    position:static;
+    display:block;
+    margin:0 auto 10px;
+    width:52px;
+  }
+}
