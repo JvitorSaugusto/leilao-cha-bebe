@@ -23,8 +23,10 @@
         <section class="panel panel--prize">
             <div class="prize__top">
                 <span class="badge" id="prize-badge">Aguardando início</span>
-                <span class="prize__balance">Seu saldo: <b><span id="my-balance">{{ number_format((float) auth()->user()->balance, 0, ',', '.') }}</span> Coins</b></span>
+                <span class="prize__balance">Disponível: <b><span id="my-balance">{{ number_format((float) auth()->user()->balance, 0, ',', '.') }}</span> Coins</b></span>
             </div>
+            <p class="reserved-note" id="reserved-note" hidden></p>
+
             <div class="prize__img gingham" id="prize-icon">
                 @if (!empty($premioAtual?->photo_path))
                     <img src="{{ asset('storage/' . $premioAtual->photo_path) }}" alt="{{ $premioAtual->name }}">

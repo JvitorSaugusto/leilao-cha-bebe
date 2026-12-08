@@ -62,21 +62,19 @@ Route::middleware('auth')->group(function () {
         return redirect()->route('home');
     })->name('logout');
 
-    // Tela 2 — Seleção de Itens do Chá
     Route::get('/meus-itens', [UserGiftController::class, 'showGiftsForm'])->name('itens');
     Route::post('/meus-itens', [UserGiftController::class, 'saveGifts'])->name('itens.salvar');
 
-    // Tela 3 — Sala do Leilão
     Route::get('/leilao', [AuctionController::class, 'index'])->name('leilao');
     Route::get('/leilao/estado', [AuctionController::class, 'status'])->name('leilao.estado');
     Route::post('/leilao/lance', [AuctionController::class, 'placeBid'])->name('leilao.lance');
 });
 
-// Tela 4 — Painel Administrativo (auth + is_admin)
 Route::middleware(['auth', 'is_admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [AdminSettingController::class, 'index'])->name('settings.index');
     Route::post('/settings', [AdminSettingController::class, 'update'])->name('settings.update');
     Route::post('/gift-items', [AdminSettingController::class, 'storeGiftItem'])->name('gift-items.store');
+    Route::put('/gift-items/{giftItem}', [AdminSettingController::class, 'updateGiftItem'])->name('gift-items.update');
     Route::delete('/gift-items/{giftItem}', [AdminSettingController::class, 'destroyGiftItem'])->name('gift-items.destroy');
 
     Route::post('/rounds/{prize}/start', [AdminSettingController::class, 'startRound'])->name('rounds.start');

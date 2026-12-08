@@ -181,3 +181,8 @@ h1,h2,h3,p{margin:0}
   .username{display:none}
   .goose--hero,.balloon--hero{width:60px}
 }
+/* ---------- ajustes de saldo reservado e edição inline ---------- */
+.reserved-note{margin:6px 0 12px;padding:10px 14px;border-radius:14px;background:var(--sage-light);color:var(--green-dark);font-size:.82rem;font-weight:700;text-align:center}
+.inline-input{width:100%;padding:8px 12px;border-radius:999px;border:2px solid var(--sage-soft);font:inherit;font-size:.88rem;color:var(--green-dark);outline:none}
+.inline-input:focus{border-color:var(--green)}
+.inline-input--sm{max-width:110px}

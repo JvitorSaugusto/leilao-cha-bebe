@@ -23,7 +23,7 @@
 
     {{-- Controle de Rodadas --}}
     <section class="panel" style="margin-bottom:20px">
-        <h3 class="panel__title">⏱️ Controle de Rodadas (Ordem de Exibição)</h3>
+        <h3 class="panel__title">⏱️ Controle de Rodadas (Prêmios do Leilão)</h3>
         <div style="overflow-x:auto">
             <table class="admin-table">
                 <thead>
@@ -33,7 +33,7 @@
                         <th>Lance Inicial</th>
                         <th>Status</th>
                         <th>Vencedor</th>
-                        <th>Ações da Rodada</th>
+                        <th>Ações</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -53,15 +53,16 @@
                                     @if ($prize->status !== 'active')
                                         <form method="POST" action="{{ route('admin.rounds.start', $prize->id) }}">
                                             @csrf
-                                            <button type="submit" class="btn btn--dark btn--sm">▶ Iniciar Rodada</button>
+                                            <button type="submit" class="btn btn--dark btn--sm">▶ Iniciar</button>
                                         </form>
                                     @endif
                                     @if ($prize->status === 'active')
                                         <form method="POST" action="{{ route('admin.rounds.finish', $prize->id) }}">
                                             @csrf
-                                            <button type="submit" class="btn btn--gold btn--sm">⏹ Encerrar &amp; Debitar</button>
+                                            <button type="submit" class="btn btn--gold btn--sm">⏹ Encerrar</button>
                                         </form>
                                     @endif
+                                    <a href="{{ route('admin.prizes.edit', $prize->id) }}" class="btn btn--outline btn--sm">Editar</a>
                                 </div>
                             </td>
                         </tr>
@@ -85,16 +86,16 @@
             </form>
         </section>
 
-        {{-- Tabela de Itens do Chá --}}
-        <section class="panel">
-            <h3 class="panel__title">🧺 Tabela de Itens do Chá (Coins)</h3>
-            <form method="POST" action="{{ route('admin.gift-items.store') }}" class="field" style="margin-bottom:20px">
+        {{-- Tabela de Itens do Chá (AJAX sem reload + edição inline) --}}
+        <section class="panel" id="admin-gift-items">
+            <h3 class="panel__title">🧺 Itens do Chá de Bebê (Coins)</h3>
+            <form method="POST" action="{{ route('admin.gift-items.store') }}" class="field" id="gift-item-form" style="margin-bottom:20px">
                 @csrf
                 <label for="item_name">Nome do item físico</label>
                 <input type="text" id="item_name" name="name" placeholder="Ex.: Pacote de Fraldas" required>
 
                 <label for="virtual_value">Valor em Coins</label>
-                <input type="number" id="virtual_value" name="virtual_value" min="1" placeholder="Ex.: 500" required>
+                <input type="number" id="virtual_value" name="virtual_value" min="1" max="9999" placeholder="Ex.: 500" required>
 
                 <button type="submit" class="btn btn--gold btn--block">+ Adicionar Item</button>
             </form>
@@ -104,20 +105,23 @@
                     <tr>
                         <th>Item</th>
                         <th>Valor</th>
-                        <th></th>
+                        <th>Ações</th>
                     </tr>
                 </thead>
-                <tbody>
+                <tbody id="gift-items-tbody">
                     @foreach ($giftItems as $item)
-                        <tr>
-                            <td>{{ $item->name }}</td>
-                            <td><b>{{ number_format((float) $item->virtual_value, 0, ',', '.') }} Coins</b></td>
+                        <tr data-id="{{ $item->id }}"
+                            data-name="{{ $item->name }}"
+                            data-value="{{ (float) $item->virtual_value }}"
+                            data-update-url="{{ route('admin.gift-items.update', $item->id) }}"
+                            data-delete-url="{{ route('admin.gift-items.destroy', $item->id) }}">
+                            <td class="gi-name">{{ $item->name }}</td>
+                            <td class="gi-value"><b>{{ number_format((float) $item->virtual_value, 0, ',', '.') }} Coins</b></td>
                             <td>
-                                <form method="POST" action="{{ route('admin.gift-items.destroy', $item->id) }}">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="btn btn--danger btn--sm">Excluir</button>
-                                </form>
+                                <div class="admin-actions">
+                                    <button type="button" class="btn btn--outline btn--sm" data-gi-edit>Editar</button>
+                                    <button type="button" class="btn btn--danger btn--sm" data-gi-delete>Excluir</button>
+                                </div>
                             </td>
                         </tr>
                     @endforeach

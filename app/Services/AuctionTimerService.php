@@ -23,6 +23,7 @@ class AuctionTimerService
         }
 
         $user = auth()->user()?->fresh();
+        $realBalance = (float) ($user?->balance ?? 0);
 
         $allPrizes = Prize::orderBy('display_order')->orderBy('id')->get()->map(fn ($p) => [
             'id' => $p->id,
@@ -34,6 +35,10 @@ class AuctionTimerService
         if ($activePrize) {
             $bids = $activePrize->bids->sortByDesc('amount')->values();
             $highest = $bids->first();
+
+            $isLeading = $highest && $user && (int) $highest->user_id === (int) $user->id;
+            $reservedBid = $isLeading ? (float) $highest->amount : 0.0;
+            $availableBalance = max(0.0, $realBalance - $reservedBid);
 
             return [
                 'status' => 'aberta',
@@ -51,7 +56,10 @@ class AuctionTimerService
                     'user' => $b->user?->name ?? 'Convidado',
                     'amount' => (float) $b->amount,
                 ])->values(),
-                'balance' => (float) ($user?->balance ?? 0),
+                'balance' => $realBalance,
+                'reservedBid' => $reservedBid,
+                'availableBalance' => $availableBalance,
+                'isLeading' => $isLeading,
                 'prizes' => $allPrizes,
             ];
         }
@@ -74,7 +82,10 @@ class AuctionTimerService
             'topBid' => $displayPrize ? (float) $displayPrize->initial_value : 0,
             'topBidder' => $lastFinished && !$nextPrize ? $lastFinished->winner?->name : null,
             'bids' => [],
-            'balance' => (float) ($user?->balance ?? 0),
+            'balance' => $realBalance,
+            'reservedBid' => 0.0,
+            'availableBalance' => $realBalance,
+            'isLeading' => false,
             'prizes' => $allPrizes,
         ];
     }
