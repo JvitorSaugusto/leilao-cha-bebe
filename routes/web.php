@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuctionController;
 use App\Http\Controllers\AdminPrizeController;
 use App\Http\Controllers\UserGiftController;
+use App\Http\Controllers\AdminSettingController;
 
 
 Route::get('/', function () {
@@ -23,5 +24,16 @@ Route::middleware(['auth'])->group(function () {
 // Rotas de administração
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     //CRUD de Prêmios
-    Route::resource('admin.prizes', AdminPrizeController::class)->except(['show']);
+    Route::resource('/prizes', AdminPrizeController::class)->except(['show']);
+
+    // Itens do Chá
+    Route::get('/gift-items', [AdminSettingController::class, 'index'])->name('gift-items.index');
+    Route::post('/gift-items', [AdminSettingController::class, 'store'])->name('gift-items.store');
+
+    // Configurações
+    // Route::patch('/settings/{setting}', [AdminSettingController::class, 'updateSetting'])->name('settings.update');
+
+    // Rodadas do leilão
+    Route::post('/prizes/{prize}/start', [AdminSettingController::class, 'start'])->name('prizes.start');
+    Route::post('/prizes/{prize}/finish', [AdminSettingController::class, 'finish'])->name('prizes.finish');
 });

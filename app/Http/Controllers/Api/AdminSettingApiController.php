@@ -15,7 +15,7 @@ use DomainException;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
 
-class AdminSettingController extends Controller
+class AdminSettingApiController extends Controller
 {
     public function __construct(
         private readonly SettingService $settingService
